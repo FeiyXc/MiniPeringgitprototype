@@ -25,6 +25,8 @@
     #cart { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
     #cart p { margin: 12px 0; }
     footer { text-align: center; padding: 20px; background: #1f2a44; color: #fff; }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+    .layout { flex: 1; align-content: start; }
     @media (max-width: 768px) {
       .layout { grid-template-columns: 1fr; }
       header { flex-direction: column; align-items: stretch; text-align: center; }
@@ -70,6 +72,18 @@
       <article class="product" data-category="3">
         <div class="image">Image</div>
         <h3>Product 3</h3>
+        <p class="price">RM 30.00</p>
+        <button class="btn">Add to Cart</button>
+      </article>
+      <article class="product" data-category="3">
+        <div class="image">Image</div>
+        <h3>Product 4</h3>
+        <p class="price">RM 30.00</p>
+        <button class="btn">Add to Cart</button>
+      </article>
+      <article class="product" data-category="3">
+        <div class="image">Image</div>
+        <h3>Product 5</h3>
         <p class="price">RM 30.00</p>
         <button class="btn">Add to Cart</button>
       </article>

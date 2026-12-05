@@ -7,26 +7,46 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Arial, sans-serif; background: #f5f6f8; color: #222; }
-    header { background: #1f2a44; color: #fff; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    header { background: #c84900; color: #fff; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
     .logo { font-size: 1.4rem; font-weight: bold; }
     nav ul { display: flex; gap: 16px; list-style: none; }
     nav a { color: #fff; text-decoration: none; }
     nav a:hover { text-decoration: underline; }
     #search { flex: 1; max-width: 360px; min-width: 200px; padding: 10px; border: 0; border-radius: 6px; }
     .categories { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; }
-    .categories button { padding: 8px 16px; border: 1px solid #1f2a44; background: #fff; border-radius: 20px; cursor: pointer; }
-    .categories button.active, .categories button:hover { background: #1f2a44; color: #fff; }
+    .categories button { padding: 8px 16px; border: 1px solid #c84900; background: #fff; border-radius: 20px; cursor: pointer; }
+    .categories button.active, .categories button:hover { background: #c84900; color: #fff; }
     .layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; padding: 0 16px 16px; align-items: start; }
     #product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
     .product { background: #fff; border-radius: 8px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
     .image { aspect-ratio: 4 / 3; background: #dde1e8; border-radius: 6px; display: grid; place-items: center; color: #667; margin-bottom: 8px; }
     .price { margin: 6px 0 10px; font-weight: bold; }
-    .btn { width: 100%; padding: 10px; border: 0; border-radius: 6px; background: #e8590c; color: #fff; cursor: pointer; }
+    .btn { width: 100%; padding: 10px; border: 0; border-radius: 6px; background: #c84900; color: #fff; cursor: pointer; }
     #cart { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
     #cart p { margin: 12px 0; }
-    footer { text-align: center; padding: 20px; background: #1f2a44; color: #fff; }
+    footer { text-align: center; padding: 20px; background: #c84900; color: #fff; }
     body { display: flex; flex-direction: column; min-height: 100vh; }
     .layout { flex: 1; align-content: start; }
+    .banner {
+      width: calc(100% - 32px);
+      max-width: 900px;
+      margin: 16px auto 0;
+      padding: 24px 16px;
+      text-align: center;
+      background: #fff3e6;
+      border: 2px dashed #c84b00;
+      border-radius: 10px;
+    }
+    .banner h2 { color: #c84b00; margin: 10px 0 6px; }
+    .banner-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #c84b00;
+      color: #fff;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
     @media (max-width: 768px) {
       .layout { grid-template-columns: 1fr; }
       header { flex-direction: column; align-items: stretch; text-align: center; }
@@ -47,6 +67,12 @@
       </ul>
     </nav>
   </header>
+
+  <section class="banner" aria-label="Announcements">
+    <span class="banner-tag">PROMO</span>
+    <h2>Weekend Sale: 10% off selected items!</h2>
+    <p>New items have arrived. Check them out below.</p>
+  </section>
 
   <div class="categories">
     <button class="active" data-category="all">All</button>
@@ -84,6 +110,24 @@
       <article class="product" data-category="3">
         <div class="image">Image</div>
         <h3>Product 5</h3>
+        <p class="price">RM 30.00</p>
+        <button class="btn">Add to Cart</button>
+      </article>
+      <article class="product" data-category="3">
+        <div class="image">Image</div>
+        <h3>Product 6</h3>
+        <p class="price">RM 30.00</p>
+        <button class="btn">Add to Cart</button>
+      </article>
+      <article class="product" data-category="3">
+        <div class="image">Image</div>
+        <h3>Product 7</h3>
+        <p class="price">RM 30.00</p>
+        <button class="btn">Add to Cart</button>
+      </article>
+      <article class="product" data-category="3">
+        <div class="image">Image</div>
+        <h3>Product 8</h3>
         <p class="price">RM 30.00</p>
         <button class="btn">Add to Cart</button>
       </article>

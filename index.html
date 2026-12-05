@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasar Mini Peringgit Permai | Home</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f5f6f8; color: #222; }
+    header { background: #1f2a44; color: #fff; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .logo { font-size: 1.4rem; font-weight: bold; }
+    nav ul { display: flex; gap: 16px; list-style: none; }
+    nav a { color: #fff; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    #search { flex: 1; max-width: 360px; min-width: 200px; padding: 10px; border: 0; border-radius: 6px; }
+    .categories { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; }
+    .categories button { padding: 8px 16px; border: 1px solid #1f2a44; background: #fff; border-radius: 20px; cursor: pointer; }
+    .categories button.active, .categories button:hover { background: #1f2a44; color: #fff; }
+    .layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; padding: 0 16px 16px; align-items: start; }
+    #product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+    .product { background: #fff; border-radius: 8px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+    .image { aspect-ratio: 4 / 3; background: #dde1e8; border-radius: 6px; display: grid; place-items: center; color: #667; margin-bottom: 8px; }
+    .price { margin: 6px 0 10px; font-weight: bold; }
+    .btn { width: 100%; padding: 10px; border: 0; border-radius: 6px; background: #e8590c; color: #fff; cursor: pointer; }
+    #cart { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+    #cart p { margin: 12px 0; }
+    footer { text-align: center; padding: 20px; background: #1f2a44; color: #fff; }
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      header { flex-direction: column; align-items: stretch; text-align: center; }
+      nav ul { justify-content: center; }
+      #search { max-width: none; flex: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MiniPeringgitPermai</div>
+    <input type="search" id="search" placeholder="Search products..." aria-label="Search products">
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#product-grid">Products</a></li>
+        <li><a href="#cart">Cart (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="categories">
+    <button class="active" data-category="all">All</button>
+    <button data-category="1">Category 1</button>
+    <button data-category="2">Category 2</button>
+    <button data-category="3">Category 3</button>
+  </div>
+
+  <main class="layout">
+    <section id="product-grid">
+      <article class="product" data-category="1">
+        <div class="image">Image</div>
+        <h3>Product 1</h3>
+        <p class="price">RM 10.00</p>
+        <button class="btn">Add to Cart</button>
+      </article>
+      <article class="product" data-category="2">
+        <div class="image">Image</div>
+        <h3>Product 2</h3>
+        <p class="price">RM 20.00</p>
+        <button class="btn">Add to Cart</button>
+      </article>
+      <article class="product" data-category="3">
+        <div class="image">Image</div>
+        <h3>Product 3</h3>
+        <p class="price">RM 30.00</p>
+        <button class="btn">Add to Cart</button>
+      </article>
+    </section>
+
+    <aside id="cart">
+      <h2>Your Cart</h2>
+      <p id="cart-items">Your cart is empty.</p>
+      <p><strong>Total: RM <span id="cart-total">0.00</span></strong></p>
+      <button class="btn" id="checkout">Checkout</button>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Pasar Mini Peringgit Permai</p>
+  </footer>
+</body>
+</html>

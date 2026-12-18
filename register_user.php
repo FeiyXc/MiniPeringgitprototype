@@ -1,5 +1,5 @@
 <?php
-require 'db.php';
+require_once __DIR__ . '/db_connect.php';
 
 $errors = [];
 $success = "";
@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Please enter a valid email address.";
     }
 
-    // 3. Validate Phone Number (Malaysian format: 10-12 digits, optional +60 or 0)
+    // 3. Validate Phone Number (Malaysian format)
     if (!preg_match("/^(\+?6?01)[0-9]{8,9}$/", str_replace(['-', ' '], '', $phone))) {
         $errors[] = "Please enter a valid Malaysian phone number (e.g., 0123456789).";
     }
@@ -49,33 +49,37 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Passwords do not match.";
     }
 
-    // 5. Check Duplicate Email & Insert into Database
+    // 5. Check Duplicate Email & Insert into `customer`
     if (empty($errors)) {
-        $checkStmt = $conn->prepare("SELECT CustomerID FROM Customer WHERE Email = ?");
-        $checkStmt->bind_param("s", $email);
-        $checkStmt->execute();
-        $checkStmt->store_result();
+        try {
+            $checkStmt = $conn->prepare("SELECT CustomerID FROM customer WHERE Email = ?");
+            $checkStmt->bind_param("s", $email);
+            $checkStmt->execute();
+            $checkStmt->store_result();
 
-        if ($checkStmt->num_rows > 0) {
-            $errors[] = "This email is already registered.";
-        } else {
-            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-            $insertStmt = $conn->prepare("INSERT INTO Customer (CustomerName, Email, PhoneNumber, Password) VALUES (?, ?, ?, ?)");
-            $insertStmt->bind_param("ssss", $name, $email, $phone, $hashedPassword);
-
-            if ($insertStmt->execute()) {
-                $success = "Registration successful! You can now log in.";
-                $name = $email = $phone = "";
+            if ($checkStmt->num_rows > 0) {
+                $errors[] = "This email is already registered.";
             } else {
-                $errors[] = "Database error: " . $conn->error;
+                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+                $insertStmt = $conn->prepare(
+                    "INSERT INTO customer (CustomerName, Email, PhoneNumber, Password) VALUES (?, ?, ?, ?)"
+                );
+                $insertStmt->bind_param("ssss", $name, $email, $phone, $hashedPassword);
+
+                if ($insertStmt->execute()) {
+                    $success = "Registration successful! You can now log in.";
+                    $name = $email = $phone = "";
+                }
+                $insertStmt->close();
             }
-            $insertStmt->close();
+            $checkStmt->close();
+        } catch (mysqli_sql_exception $e) {
+            error_log("Registration DB Error: " . $e->getMessage());
+            $errors[] = "A temporary error occurred while creating your account. Please try again.";
         }
-        $checkStmt->close();
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -104,25 +108,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <div class="error-box">
             <ul style="margin: 0; padding-left: 20px;">
                 <?php foreach ($errors as $err): ?>
-                    <li><?php echo htmlspecialchars($err); ?></li>
+                    <li><?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?></li>
                 <?php endforeach; ?>
             </ul>
         </div>
     <?php endif; ?>
 
     <?php if ($success): ?>
-        <div class="success-box"><?php echo htmlspecialchars($success); ?></div>
+        <div class="success-box"><?php echo htmlspecialchars($success, ENT_QUOTES, 'UTF-8'); ?></div>
     <?php endif; ?>
 
-    <form id="regForm" method="POST" action="register.php" onsubmit="return validateForm()">
+    <form id="regForm" method="POST" action="register_user.php" onsubmit="return validateForm()">
         <label for="customer_name">Full Name</label>
-        <input type="text" id="customer_name" name="customer_name" value="<?php echo htmlspecialchars($name); ?>" required>
+        <input type="text" id="customer_name" name="customer_name" value="<?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>" required>
 
         <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" required>
+        <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>" required>
 
         <label for="phone">Phone Number</label>
-        <input type="text" id="phone" name="phone" placeholder="e.g., 0123456789" value="<?php echo htmlspecialchars($phone); ?>" required>
+        <input type="text" id="phone" name="phone" placeholder="e.g., 0123456789" value="<?php echo htmlspecialchars($phone, ENT_QUOTES, 'UTF-8'); ?>" required>
 
         <label for="password">Password</label>
         <input type="password" id="password" name="password" maxlength="8" required>

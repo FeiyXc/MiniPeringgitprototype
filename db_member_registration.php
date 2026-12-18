@@ -2,7 +2,7 @@
 $host = "localhost";
 $user = "root";
 $pass = "";
-$dbname = "pasar_mini_db";
+$dbname = "mini_peringgit_db";
 
 $conn = new mysqli($host, $user, $pass, $dbname);
 

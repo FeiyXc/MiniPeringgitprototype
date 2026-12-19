@@ -87,7 +87,7 @@
   <script>
     // ======  team's backend ======
     // Expected JSON: [{ "id": 1, "name": "...", "price": 2.5, "category_name": "...", "image": "url or empty" }]
-    const API_URL = 'api/products.php';
+    const API_URL = 'get_products.php';
     const REGISTER_URL = 'register_user.php';
     const CART_KEY = 'pmpp_cart';
 
@@ -136,7 +136,8 @@
           name: p.name,
           price: Number(p.price),
           category: p.category_name || p.category || 'Other',
-          image: p.image || ''
+          image: p.image || '',
+          unit: p.unit || ''
         }));
       } catch (err) {
         console.warn('API unavailable, using sample products:', err);
@@ -195,6 +196,7 @@
           const i = document.createElement('img');
           i.src = p.image;
           i.alt = p.name;
+          i.onerror = () => { img.textContent = 'Image'; };
           img.appendChild(i);
         } else {
           img.textContent = 'Image';
@@ -204,7 +206,7 @@
         h.textContent = p.name;
         const price = document.createElement('p');
         price.className = 'price';
-        price.textContent = 'RM ' + money(p.price);
+        price.textContent = 'RM ' + money(p.price) + (p.unit ? ' / ' + p.unit : '');
         const btn = document.createElement('button');
         btn.className = 'btn';
         btn.dataset.id = p.id;

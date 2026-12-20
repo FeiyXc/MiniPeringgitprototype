@@ -1,5 +1,6 @@
 <?php
 // JSON feed for the dashboard charts. Params: period=daily|weekly|monthly, from=YYYY-MM-DD, to=YYYY-MM-DD
+ob_start();
 require_once __DIR__ . '/_bootstrap.php';
 startSecureSession();
 header('Content-Type: application/json; charset=utf-8');
@@ -57,7 +58,8 @@ try {
                             ORDER BY o.OrderDate DESC, o.OrderID DESC LIMIT 6");
 
     $orders = (int)$k['orders'];
-    echo json_encode([
+$orders = (int)$k['orders'];
+    $payload = json_encode([
         'range'  => ['from' => $r['from'], 'to' => $r['to'], 'period' => $period],
         'kpi'    => [
             'revenue'   => round((float)$k['revenue'], 2),
@@ -76,6 +78,8 @@ try {
         'recent'     => array_map(fn($x) => ['id' => (int)$x['id'], 'date' => $x['date'], 'customer' => $x['customer'], 'status' => $x['status'], 'total' => (float)$x['total']], $recent),
         'low_stock'  => array_map(fn($x) => ['name' => $x['name'], 'unit' => $x['unit'], 'stock' => (float)$x['stock'], 'threshold' => (float)$x['threshold']], $low),
     ], JSON_UNESCAPED_UNICODE);
+    ob_end_clean();
+    echo $payload;
 } catch (mysqli_sql_exception $ex) {
     error_log('api_analytics error: ' . $ex->getMessage());
     http_response_code(500);

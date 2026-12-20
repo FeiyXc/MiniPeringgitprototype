@@ -123,6 +123,6 @@ adminHeader('Transaction reports', 'reports', [
     doc.text(' . json_encode($r['from'] . ' to ' . $r['to'] . ' | ' . ($status === 'all' ? 'all statuses' : $status) . ' | generated ' . date('Y-m-d H:i')) . ', 14, 21);
     doc.autoTable({ html: "#summaryTable", startY: 26, headStyles: { fillColor: [23, 53, 46] }, footStyles: { fillColor: [220, 225, 222], textColor: 20 } });
     doc.autoTable({ html: "#txnTable", startY: doc.lastAutoTable.finalY + 10, headStyles: { fillColor: [200, 73, 0] } });
-    doc.save("transactions_' . e($r['from']) . '_to_' . e($r['to']) . '.pdf");
+    doc.save(' . json_encode('transactions_' . $r['from'] . '_to_' . $r['to'] . '.pdf') . ');
   });
 </script>']);

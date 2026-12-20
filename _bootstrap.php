@@ -1,4 +1,4 @@
-<?php
+<<?php
 // Shared setup for every admin page: DB, security helpers, small utilities.
 require_once __DIR__ . '/../security.php';
 require_once __DIR__ . '/../db_connect.php';   // gives us $conn (mysqli)

@@ -24,6 +24,7 @@ try {
     $cancelled = dbOne($conn, "SELECT COUNT(*) AS n FROM customerorder o
                                WHERE o.OrderStatus = 'Cancelled' AND o.OrderDate >= ? AND o.OrderDate < ?", $t, $p);
     $prod = dbOne($conn, "SELECT COUNT(*) AS n FROM product WHERE IsAvailable = 1");
+    $members = dbOne($conn, "SELECT COUNT(*) AS n FROM customer");
     $lowCount = dbOne($conn, "SELECT COUNT(*) AS n FROM inventory i JOIN product p ON p.ProductID = i.ProductID
                               WHERE i.StockQuantity <= i.LowStockThreshold AND p.IsAvailable = 1");
     $low  = dbAll($conn, "SELECT p.ProductName AS name, p.Unit AS unit, i.StockQuantity AS stock, i.LowStockThreshold AS threshold
@@ -51,6 +52,10 @@ try {
                             FROM customerorder o WHERE o.OrderDate >= ? AND o.OrderDate < ?
                             GROUP BY o.OrderStatus ORDER BY n DESC", $t, $p);
 
+    $recent = dbAll($conn, "SELECT o.OrderID AS id, o.OrderDate AS date, c.CustomerName AS customer, o.OrderStatus AS status, o.TotalAmount AS total
+                            FROM customerorder o JOIN customer c ON c.CustomerID = o.CustomerID
+                            ORDER BY o.OrderDate DESC, o.OrderID DESC LIMIT 6");
+
     $orders = (int)$k['orders'];
     echo json_encode([
         'range'  => ['from' => $r['from'], 'to' => $r['to'], 'period' => $period],
@@ -61,12 +66,14 @@ try {
             'items'     => round((float)$items['qty'], 3),
             'cancelled' => (int)$cancelled['n'],
             'products'  => (int)$prod['n'],
+            'members'   => (int)$members['n'],
             'low_stock' => (int)$lowCount['n'],
         ],
         'trend'      => array_map(fn($x) => ['label' => $x['label'], 'revenue' => (float)$x['revenue'], 'orders' => (int)$x['orders']], $trendRows),
         'categories' => array_map(fn($x) => ['name' => $x['name'], 'revenue' => (float)$x['revenue']], $cats),
         'top'        => array_map(fn($x) => ['name' => $x['name'], 'qty' => (float)$x['qty'], 'revenue' => (float)$x['revenue']], $top),
         'status'     => array_map(fn($x) => ['status' => $x['status'], 'n' => (int)$x['n']], $status),
+        'recent'     => array_map(fn($x) => ['id' => (int)$x['id'], 'date' => $x['date'], 'customer' => $x['customer'], 'status' => $x['status'], 'total' => (float)$x['total']], $recent),
         'low_stock'  => array_map(fn($x) => ['name' => $x['name'], 'unit' => $x['unit'], 'stock' => (float)$x['stock'], 'threshold' => (float)$x['threshold']], $low),
     ], JSON_UNESCAPED_UNICODE);
 } catch (mysqli_sql_exception $ex) {

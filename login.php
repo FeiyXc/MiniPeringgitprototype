@@ -36,16 +36,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body class="login-body">
-  <form class="login-card" method="POST" action="login.php">
-    <h1>Admin login</h1>
-    <p class="muted">Pasar Mini Peringgit Permai</p>
-    <?php if ($error): ?><div class="flash error"><?= e($error) ?></div><?php endif; ?>
-    <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
-    <label for="username">Username</label>
-    <input id="username" name="username" type="text" autocomplete="username" required autofocus>
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="current-password" required>
-    <button class="btn primary block" type="submit">Log in</button>
-  </form>
+  <section class="login-side" aria-hidden="true">
+    <div class="brand-mark">PM</div>
+    <h2>Run the shop from one screen.</h2>
+    <p>Manage products and prices, see who has registered, and check daily, weekly and monthly sales.</p>
+  </section>
+  <main class="login-main">
+    <form class="login-card" method="POST" action="login.php">
+      <h1>Admin login</h1>
+      <p class="muted">Pasar Mini Peringgit Permai</p>
+      <?php if ($error): ?><div class="flash error" role="alert"><?= e($error) ?></div><?php endif; ?>
+      <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <label class="check"><input type="checkbox" id="showPw"> Show password</label>
+      <button class="btn primary block" type="submit">Log in</button>
+    </form>
+  </main>
+  <script>
+    document.getElementById('showPw').addEventListener('change', function () {
+      document.getElementById('password').type = this.checked ? 'text' : 'password';
+    });
+  </script>
 </body>
 </html>

@@ -58,7 +58,7 @@ function adminHeader(string $title, string $active, array $extraHead = []): void
     <?php endforeach; ?>
   </nav>
   <div class="side-foot">
-    <a href="../index.html" target="_blank" rel="noopener"><?= icon('store') ?>View storefront</a>
+    <a href="index.html" target="_blank" rel="noopener"><?= icon('store') ?>View store</a>
     <a href="logout.php"><?= icon('logout') ?>Log out</a>
   </div>
 </aside>

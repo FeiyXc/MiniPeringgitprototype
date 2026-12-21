@@ -10,6 +10,12 @@
 // (member_login.php below is a stop-gap that does exactly that.)
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/db_connect.php';
+require_once __DIR__ . '/mailer.php';          // email notifications (sendPaymentEmail, ...)
+
+// Safe fallbacks: some hosts ship PHP without the mbstring extension.
+if (!function_exists('mb_strtoupper')) { function mb_strtoupper(string $s): string { return strtoupper($s); } }
+if (!function_exists('mb_substr'))     { function mb_substr(string $s, int $start, ?int $len = null): string { return $len === null ? substr($s, $start) : substr($s, $start, $len); } }
+if (!function_exists('mb_strlen'))     { function mb_strlen(string $s): int { return strlen($s); } }
 
 /** Run a prepared SELECT and return all rows. */
 function memAll(mysqli $conn, string $sql, string $types = '', array $params = []): array {

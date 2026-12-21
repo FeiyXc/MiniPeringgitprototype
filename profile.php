@@ -67,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['member_name'] = $name;
             if ($changePassword) session_regenerate_id(true);
             $ok = true;
+            try { sendProfileChangedEmail($name, $email, $changePassword); } catch (Throwable $e) { error_log('email: ' . $e->getMessage()); }
         } catch (mysqli_sql_exception $e) {
             error_log('profile.php: ' . $e->getMessage());
             $errors[] = 'Could not save your changes. Please try again.';

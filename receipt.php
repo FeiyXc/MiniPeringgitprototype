@@ -30,9 +30,22 @@ $items = memAll($conn,
      FROM orderitem i JOIN product pr ON pr.ProductID = i.ProductID
      WHERE i.OrderID = ? ORDER BY i.OrderItemID", 'i', [$orderId]);
 
+$emailMsg = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'email') {
+    if (!verifyCsrfToken($_POST['csrf'] ?? null)) {
+        $emailMsg = ['error', 'Session expired. Please try again.'];
+    } else {
+        $r = sendPaymentEmail($orderId);
+        if ($r['sent'])       $emailMsg = ['ok', 'Receipt emailed to ' . $order['Email'] . '.'];
+        elseif ($r['saved'])  $emailMsg = ['ok', 'Email not sent (SMTP not set up). A test copy was saved in mail_outbox/.'];
+        else                  $emailMsg = ['error', 'Could not send the email right now. Please try again later.'];
+    }
+}
+
 $ts = strtotime($order['OrderDate']);
 memberHeader('Receipt ' . receiptNo($orderId), 'history');
 ?>
+<?php if ($emailMsg): ?><div class="flash <?= e($emailMsg[0]) ?> no-print" role="status"><?= e($emailMsg[1]) ?></div><?php endif; ?>
 <?php if (($_GET['new'] ?? '') === '1'): ?>
   <div class="flash ok no-print">Payment successful. Thank you for your order!</div>
   <script>try { localStorage.removeItem('pmpp_cart'); } catch (e) {}</script>   <!-- cart is now paid for -->
@@ -70,6 +83,10 @@ memberHeader('Receipt ' . receiptNo($orderId), 'history');
 
 <p class="no-print" style="text-align:center">
   <button class="btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+  <form method="POST" action="receipt.php?id=<?= (int)$orderId ?>" style="display:inline">
+    <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
+    <button class="btn alt" type="submit" name="action" value="email">Email me this receipt</button>
+  </form>
   <a class="btn alt" href="history.php">Transactions</a>
   <a class="btn alt" href="index.html">Continue shopping</a>
 </p>

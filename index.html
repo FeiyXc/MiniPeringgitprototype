@@ -54,6 +54,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="#product-grid">Products</a></li>
         <li><a href="#cart">Cart (<span id="cart-count">0</span>)</a></li>
+        <li><a href="member_login.php" id="member-link">Member login</a></li>
       </ul>
     </nav>
   </header>
@@ -88,7 +89,8 @@
     // ======  team's backend ======
     // Expected JSON: [{ "id": 1, "name": "...", "price": 2.5, "category_name": "...", "image": "url or empty" }]
     const API_URL = 'get_products.php';
-    const REGISTER_URL = 'register_user.php';
+    const REGISTER_URL = 'register_user.php?next=checkout.php';
+    const CHECKOUT_URL = 'checkout.php';
     const CART_KEY = 'pmpp_cart';
 
     // Used only if the API cannot be reached (so the demo never shows a blank page)
@@ -294,14 +296,29 @@
     });
 
     // ---------- Checkout: public users go to Registration ----------
-    document.getElementById('checkout').addEventListener('click', () => {
+    document.getElementById('checkout').addEventListener('click', async () => {
       if (!Object.keys(cart).length) {
         alert('Your cart is empty.');
         return;
       }
       saveCart();
-      window.location.href = REGISTER_URL;
+      // Logged-in members go straight to payment; everyone else registers first.
+      let isMember = false;
+      try {
+        const res = await fetch('member_status.php', { credentials: 'same-origin' });
+        isMember = (await res.json()).member === true;
+      } catch (e) { /* offline or no PHP: fall back to registration */ }
+      window.location.href = isMember ? CHECKOUT_URL : REGISTER_URL;
     });
+
+    // Header link: "Member login" becomes "Hi, name" once logged in
+    fetch('member_status.php', { credentials: 'same-origin' }).then(r => r.json()).then(d => {
+      if (d.member) {
+        const a = document.getElementById('member-link');
+        a.textContent = 'Hi, ' + d.name;
+        a.href = 'member_dashboard.php';
+      }
+    }).catch(() => {});
 
     loadProducts();
   </script>

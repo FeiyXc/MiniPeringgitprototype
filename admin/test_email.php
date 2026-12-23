@@ -5,6 +5,13 @@ require_once __DIR__ . '/_layout.php';
 require_once __DIR__ . '/../mailer.php';
 requireRole(['admin']);
 
+if (!function_exists('appUrl')) {
+    function appUrl(string $path = ''): string {
+        $base = defined('APP_URL') ? rtrim((string)APP_URL, '/') : 'http://localhost/MiniPeringgitprototype';
+        return $base . '/' . ltrim($path, '/');
+    }
+}
+
 $result = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verifyCsrfToken($_POST['csrf'] ?? null)) {

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ikan Kembung (mackerel)"><rect width="400" height="300" fill="#e6f0f7"/><ellipse cx="200" cy="248" rx="130" ry="13" fill="#000" opacity=".1"/>
+<path d="M88 150C125 92 235 82 292 128L350 96 334 150 350 204 292 172C235 218 125 208 88 150Z" fill="#4d86b3"/>
+<path d="M88 150C125 108 235 104 292 138C235 154 125 156 88 150Z" fill="#2d5a82"/>
+<path d="M100 160C150 196 240 200 288 164C240 190 150 182 100 160Z" fill="#dce9f2"/>
+<path d="M190 100 208 70 244 108Z" fill="#2d5a82"/><path d="M180 205 196 232 222 200Z" fill="#3b6f9b"/>
+<g stroke="#183b5a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"><path d="M150 112q8 10 4 22"/><path d="M172 108q8 10 4 24"/><path d="M196 108q8 10 4 24"/><path d="M220 112q8 10 4 22"/><path d="M244 118q8 10 4 20"/></g>
+<path d="M150 125Q166 152 150 182" stroke="#183b5a" stroke-width="3" fill="none" opacity=".5"/>
+<circle cx="124" cy="141" r="9" fill="#fff"/><circle cx="122" cy="141" r="4.5" fill="#12283b"/></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Organic Chicken"><rect width="400" height="300" fill="#e6f0f7"/><ellipse cx="200" cy="248" rx="130" ry="13" fill="#000" opacity=".1"/>
+<path d="M150 188 108 234" stroke="#e5b07f" stroke-width="26" stroke-linecap="round"/><circle cx="104" cy="240" r="10" fill="#f6ebdc"/>
+<path d="M250 188 292 234" stroke="#e5b07f" stroke-width="26" stroke-linecap="round"/><circle cx="296" cy="240" r="10" fill="#f6ebdc"/>
+<ellipse cx="200" cy="150" rx="92" ry="72" fill="#f2c698"/>
+<ellipse cx="200" cy="138" rx="62" ry="44" fill="#f8d9b6"/>
+<ellipse cx="116" cy="140" rx="22" ry="40" fill="#e5b07f" transform="rotate(20 116 140)"/><ellipse cx="284" cy="140" rx="22" ry="40" fill="#e5b07f" transform="rotate(-20 284 140)"/>
+<ellipse cx="200" cy="84" rx="18" ry="14" fill="#e5b07f"/>
+<g fill="#d99a68" opacity=".55"><circle cx="170" cy="120" r="2.5"/><circle cx="200" cy="112" r="2.5"/><circle cx="230" cy="120" r="2.5"/><circle cx="185" cy="150" r="2.5"/><circle cx="215" cy="150" r="2.5"/><circle cx="200" cy="178" r="2.5"/></g><g transform="translate(318 70)"><circle r="38" fill="#2f7d3a"/><circle r="32" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+<path d="M-12 8C-14-14 6-20 16-16 18 2 2 14-12 8Z" fill="#9fd48a"/><path d="M-12 8 8-10" stroke="#2f7d3a" stroke-width="2"/>
+<text y="30" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff" letter-spacing="1">ORGANIC</text></g></svg>

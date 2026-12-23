@@ -1,6 +1,5 @@
 -- 02_demo_data.sql  (OPTIONAL: sample data so the charts have something to show)
 -- Run AFTER 01_admin_schema.sql, on an empty product/order set. RUN ONCE (re-running would duplicate order items and payments).
--- Demo members (log in with email + password Demo@123): aisyah@example.com, weiming@example.com, kumar@example.com, nurul@example.com, meiling@example.com
 -- Order dates are relative to NOW(), so the last 90 days always look populated.
 
 INSERT IGNORE INTO `category` (`CategoryID`,`CategoryName`,`Description`) VALUES (1,'Fresh Fish & Poultry','Daily wet-market fish, chicken, and organic chicken');
@@ -35,11 +34,11 @@ INSERT IGNORE INTO `product` (`ProductID`,`CategoryID`,`AdminID`,`ProductName`,`
 INSERT IGNORE INTO `inventory` (`ProductID`,`StockQuantity`,`LowStockThreshold`) VALUES (13,20.000,5.000);
 INSERT IGNORE INTO `product` (`ProductID`,`CategoryID`,`AdminID`,`ProductName`,`CostPrice`,`MarkupPercentage`,`SellingPrice`,`Unit`,`IsAvailable`) VALUES (14,4,1,'Eggs Grade A',10.50,15.00,12.08,'tray',1);
 INSERT IGNORE INTO `inventory` (`ProductID`,`StockQuantity`,`LowStockThreshold`) VALUES (14,9.000,10.000);
-INSERT IGNORE INTO `customer` (`CustomerID`,`CustomerName`,`Email`,`PhoneNumber`,`Password`) VALUES (1,'Aisyah Rahman','aisyah@example.com','0123456781','$2y$10$eKp4oVPljux9PGU9W3KJKuKq31t94GX4ggfR7.rCxx0yhns9bTpRO');
-INSERT IGNORE INTO `customer` (`CustomerID`,`CustomerName`,`Email`,`PhoneNumber`,`Password`) VALUES (2,'Tan Wei Ming','weiming@example.com','0123456782','$2y$10$eKp4oVPljux9PGU9W3KJKuKq31t94GX4ggfR7.rCxx0yhns9bTpRO');
-INSERT IGNORE INTO `customer` (`CustomerID`,`CustomerName`,`Email`,`PhoneNumber`,`Password`) VALUES (3,'Kumar Selvam','kumar@example.com','0123456783','$2y$10$eKp4oVPljux9PGU9W3KJKuKq31t94GX4ggfR7.rCxx0yhns9bTpRO');
-INSERT IGNORE INTO `customer` (`CustomerID`,`CustomerName`,`Email`,`PhoneNumber`,`Password`) VALUES (4,'Nurul Huda','nurul@example.com','0123456784','$2y$10$eKp4oVPljux9PGU9W3KJKuKq31t94GX4ggfR7.rCxx0yhns9bTpRO');
-INSERT IGNORE INTO `customer` (`CustomerID`,`CustomerName`,`Email`,`PhoneNumber`,`Password`) VALUES (5,'Lim Mei Ling','meiling@example.com','0123456785','$2y$10$eKp4oVPljux9PGU9W3KJKuKq31t94GX4ggfR7.rCxx0yhns9bTpRO');
+INSERT IGNORE INTO `customer` (`CustomerID`,`CustomerName`,`Email`,`PhoneNumber`,`Password`) VALUES (1,'Aisyah Rahman','aisyah@example.com','0123456781','$2y$10$W.4fe4AmZ0OOP.yEy.pzIOpUrHAHtdnkDRvDtjHyouItk6lZ7DYTq');
+INSERT IGNORE INTO `customer` (`CustomerID`,`CustomerName`,`Email`,`PhoneNumber`,`Password`) VALUES (2,'Tan Wei Ming','weiming@example.com','0123456782','$2y$10$W.4fe4AmZ0OOP.yEy.pzIOpUrHAHtdnkDRvDtjHyouItk6lZ7DYTq');
+INSERT IGNORE INTO `customer` (`CustomerID`,`CustomerName`,`Email`,`PhoneNumber`,`Password`) VALUES (3,'Kumar Selvam','kumar@example.com','0123456783','$2y$10$W.4fe4AmZ0OOP.yEy.pzIOpUrHAHtdnkDRvDtjHyouItk6lZ7DYTq');
+INSERT IGNORE INTO `customer` (`CustomerID`,`CustomerName`,`Email`,`PhoneNumber`,`Password`) VALUES (4,'Nurul Huda','nurul@example.com','0123456784','$2y$10$W.4fe4AmZ0OOP.yEy.pzIOpUrHAHtdnkDRvDtjHyouItk6lZ7DYTq');
+INSERT IGNORE INTO `customer` (`CustomerID`,`CustomerName`,`Email`,`PhoneNumber`,`Password`) VALUES (5,'Lim Mei Ling','meiling@example.com','0123456785','$2y$10$W.4fe4AmZ0OOP.yEy.pzIOpUrHAHtdnkDRvDtjHyouItk6lZ7DYTq');
 INSERT INTO `customerorder` (`OrderID`,`CustomerID`,`OrderDate`,`OrderType`,`DeliveryAddress`,`OrderStatus`,`TotalAmount`) VALUES (1,3,TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 89 DAY), '15:32:00'),'Self-Pickup',NULL,'Completed',100.30) ON DUPLICATE KEY UPDATE OrderID=OrderID;
 INSERT INTO `customerorder` (`OrderID`,`CustomerID`,`OrderDate`,`OrderType`,`DeliveryAddress`,`OrderStatus`,`TotalAmount`) VALUES (2,5,TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 88 DAY), '14:15:00'),'Delivery','No. 19, Jalan Peringgit Permai','Completed',11.70) ON DUPLICATE KEY UPDATE OrderID=OrderID;
 INSERT INTO `customerorder` (`OrderID`,`CustomerID`,`OrderDate`,`OrderType`,`DeliveryAddress`,`OrderStatus`,`TotalAmount`) VALUES (3,3,TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 88 DAY), '10:25:00'),'Self-Pickup',NULL,'Completed',44.79) ON DUPLICATE KEY UPDATE OrderID=OrderID;

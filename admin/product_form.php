@@ -32,7 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!is_numeric($f['CostPrice']) || $f['CostPrice'] < 0 || $f['CostPrice'] > 99999999) $errors[] = 'Cost price must be 0 or more.';
     if (!is_numeric($f['MarkupPercentage']) || $f['MarkupPercentage'] < 0 || $f['MarkupPercentage'] > 999) $errors[] = 'Markup must be between 0 and 999%.';
     if ($f['Unit'] === '' || mb_strlen($f['Unit']) > 20)                           $errors[] = 'Unit is required (e.g. kg, pack, bundle).';
-    if (mb_strlen($f['ImageURL']) > 255)                                           $errors[] = 'Image path is too long.';
+    if ($f['ImageURL'] !== '' && (!preg_match('#^[A-Za-z0-9_./-]{1,255}$#', $f['ImageURL']) || strpos($f['ImageURL'], '..') !== false || $f['ImageURL'][0] === '/'))
+                                                                                   $errors[] = 'Image path may only use letters, numbers, dots, dashes and folders, for example images/products/tomato.svg.';
     if (!is_numeric($f['StockQuantity']) || $f['StockQuantity'] < 0)               $errors[] = 'Stock must be 0 or more.';
     if (!is_numeric($f['LowStockThreshold']) || $f['LowStockThreshold'] < 0)       $errors[] = 'Low-stock alert must be 0 or more.';
 
@@ -42,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $sell   = round($cost * (1 + $markup / 100), 2);          // price is always calculated on the server
         $catId  = (int)$f['CategoryID'];
         $adminId = (int)$_SESSION['user_id'];
-        $img    = $f['ImageURL'] === '' ? 'placeholder.png' : safeFilename($f['ImageURL']);
+        $img    = $f['ImageURL'] === '' ? 'placeholder.png' : $f['ImageURL'];   // validated above: no '..', no leading slash
         $desc   = $f['Description'] === '' ? null : $f['Description'];
         $stock  = (float)$f['StockQuantity'];
         $thr    = (float)$f['LowStockThreshold'];
@@ -114,9 +115,12 @@ adminHeader($id > 0 ? 'Edit product' : 'Add product', 'products');
     <div><label for="LowStockThreshold">Low-stock alert at</label>
       <input id="LowStockThreshold" name="LowStockThreshold" type="number" step="0.001" min="0" required value="<?= e((string)$f['LowStockThreshold']) ?>"></div>
 
-    <div class="full"><label for="ImageURL">Image file name</label>
+    <div class="full"><label for="ImageURL">Image path</label>
       <input id="ImageURL" name="ImageURL" maxlength="255" value="<?= e((string)$f['ImageURL']) ?>">
-      <div class="hint">File name or path of the picture the storefront shows. Leave as placeholder.png if there is none.</div></div>
+      <div class="hint">Path of the picture shown in the shop, for example images/products/tomato.svg. Copy the picture into that folder first.</div>
+      <?php if (preg_match('#^images/products/[A-Za-z0-9_./-]+$#', (string)$f['ImageURL'])): ?>
+        <img src="../<?= e($f['ImageURL']) ?>" alt="Current product picture" style="margin-top:8px;width:160px;height:120px;object-fit:cover;border-radius:6px;border:1px solid var(--line)">
+      <?php endif; ?></div>
 
     <div class="full"><label for="Description">Description (optional)</label>
       <textarea id="Description" name="Description" rows="3"><?= e((string)($f['Description'] ?? '')) ?></textarea></div>

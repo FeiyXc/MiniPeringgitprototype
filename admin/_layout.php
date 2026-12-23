@@ -9,6 +9,7 @@ function icon(string $name): string {
         'members'   => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/>',
         'reports'   => '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
         'store'     => '<path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9"/><path d="M9 20v-6h6v6"/>',
+        'mail'      => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
         'logout'    => '<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',
         'menu'      => '<path d="M4 6h16M4 12h16M4 18h16"/>',
         'revenue'   => '<circle cx="12" cy="12" r="9"/><path d="M14.5 9c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.1-.5-2.6-1.5M12 6v1.5M12 16.5V18"/>',
@@ -24,7 +25,8 @@ function adminHeader(string $title, string $active, array $extraHead = []): void
     $groups = [
         'Overview' => ['dashboard' => ['index.php',    'Dashboard',          'dashboard']],
         'Manage'   => ['products'  => ['products.php', 'Products & prices', 'products'],
-                       'members'   => ['members.php',  'Registered members', 'members']],
+                       'members'   => ['members.php',  'Registered members', 'members'],
+                       'email'     => ['test_email.php', 'Email test',       'mail']],
         'Insights' => ['reports'   => ['reports.php',  'Transaction reports', 'reports']],
     ];
     $name  = $_SESSION['admin_name'] ?? 'Admin';
@@ -58,7 +60,7 @@ function adminHeader(string $title, string $active, array $extraHead = []): void
     <?php endforeach; ?>
   </nav>
   <div class="side-foot">
-    <a href="../index.html" target="_blank" rel="noopener"><?= icon('store') ?>View store</a>
+    <a href="../index.html" target="_blank" rel="noopener"><?= icon('store') ?>View storefront</a>
     <a href="logout.php"><?= icon('logout') ?>Log out</a>
   </div>
 </aside>

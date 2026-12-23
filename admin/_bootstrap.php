@@ -1,7 +1,7 @@
 <?php
 // Shared setup for every admin page: DB, security helpers, small utilities.
-require_once __DIR__ . '/security.php';
-require_once __DIR__ . '/db_connect.php';
+require_once __DIR__ . '/../security.php';
+require_once __DIR__ . '/../db_connect.php';
 
 /** Run a prepared SELECT and return all rows. */
 function dbAll(mysqli $conn, string $sql, string $types = '', array $params = []): array {

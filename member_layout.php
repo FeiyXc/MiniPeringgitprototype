@@ -1,6 +1,6 @@
 <?php
 // member_layout.php - sidebar + top bar for every Registered Member page.
-// Same look as the admin dashboard (member.css shares its design tokens).
+// Unified with the admin layout (_layout.php + member.css).
 
 function memIcon(string $name): string {
     static $p = [
@@ -18,10 +18,10 @@ function memIcon(string $name): string {
     return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . ($p[$name] ?? '') . '</svg>';
 }
 
-function memberHeader(string $title, string $active = '', array $extraHead = []): void {
+function memberHeader(string $title, string $active = '', array $extraHead = [], bool $showNav = true): void {
     $name    = $_SESSION['member_name'] ?? 'Member';
     $initial = mb_strtoupper(mb_substr($name, 0, 1));
-    $groups = [
+    $groups  = [
         'Overview' => ['dashboard' => ['member_dashboard.php', 'Dashboard',      'dashboard']],
         'Shop'     => ['shop'      => ['member_shop.php',      'Shop & cart',    'shop']],
         'Account'  => ['history'   => ['history.php',          'My transactions', 'history'],
@@ -37,6 +37,7 @@ function memberHeader(string $title, string $active = '', array $extraHead = [])
   <?php foreach ($extraHead as $h) echo $h, "\n"; ?>
 </head>
 <body>
+<?php if ($showNav): ?>
 <aside class="sidebar no-print" id="sidebar" aria-label="Member menu">
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">PM</div>
@@ -60,9 +61,12 @@ function memberHeader(string $title, string $active = '', array $extraHead = [])
   </div>
 </aside>
 <div class="scrim no-print" id="scrim"></div>
+<?php endif; ?>
 <div class="main">
   <header class="topbar no-print">
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><?= memIcon('menu') ?></button>
+    <?php if ($showNav): ?>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><?= memIcon('menu') ?></button>
+    <?php endif; ?>
     <div class="titles">
       <div class="crumb">Member / <?= e($title) ?></div>
       <h1><?= e($title) ?></h1>
@@ -73,21 +77,22 @@ function memberHeader(string $title, string $active = '', array $extraHead = [])
 <?php
 }
 
-function memberFooter(array $scripts = []): void { ?>
+function memberFooter(array $scripts = [], bool $hasNav = true): void { ?>
   </main>
 </div>
+<?php if ($hasNav): ?>
 <script>
   (function () {
     var sb = document.getElementById('sidebar'), sc = document.getElementById('scrim'), bt = document.getElementById('menuBtn');
     function set(open) {
+      if (!sb || !sc || !bt) return;
       sb.classList.toggle('open', open); sc.classList.toggle('show', open);
       bt.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
-    bt.addEventListener('click', function () { set(!sb.classList.contains('open')); });
-    sc.addEventListener('click', function () { set(false); });
+    if (bt) bt.addEventListener('click', function () { set(!sb.classList.contains('open')); });
+    if (sc) sc.addEventListener('click', function () { set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 
-    // Cart item count (cart lives in localStorage key "pmpp_cart", shared with the shop and checkout)
     function cartCount() {
       try { var c = JSON.parse(localStorage.getItem('pmpp_cart')) || {};
             return Object.keys(c).reduce(function (a, k) { return a + (parseInt(c[k].qty, 10) || 0); }, 0); }
@@ -103,6 +108,7 @@ function memberFooter(array $scripts = []): void { ?>
     paintCart();
   })();
 </script>
+<?php endif; ?>
 <?php foreach ($scripts as $s) echo $s, "\n"; ?>
 </body>
 </html>

@@ -1,43 +1,41 @@
-# Admin Dashboard, Product CRUD & Analytics
+# Admin guide
 
-## 1. Install (about 5 minutes)
-1. Copy the `admin/` folder into your project root, next to `security.php`, `db_connect.php` and `config.php`.
-2. phpMyAdmin → select `mini_peringgit_db` → **Import** `sql/01_admin_schema.sql` (adds `customerorder`, `orderitem`, `payment` and one admin account).
-3. Optional, for demo charts: import `sql/02_demo_data.sql` once (14 products, 5 customers, ~170 orders over the last 90 days).
-4. Open `http://localhost/<your-folder>/admin/login.php`
-   - Username `admin`, password `Admin@123`. **Change it before the live demo** (see below).
-5. Keep the `sql/` folder out of the live site (your `.htaccess` already blocks `.sql` and `.md` downloads).
+Set up the project first: see [README.md](README.md).
 
-Change the admin password: in phpMyAdmin run
-`UPDATE admin SET PasswordHash = '<hash>' WHERE Username = 'admin';`
-and create the hash with a one-line PHP file: `<?php echo password_hash('YourNewPassword', PASSWORD_DEFAULT);`, then delete that file.
+## Log in
+Address: `http://localhost/MiniPeringgitprototype/admin/login.php`
+Username `admin`, password `Admin@123`. The session ends after 15 minutes of inactivity.
 
-## 2. What is in the box
-| File | What it does |
+## Change the admin password
+1. Create a file `hash.php` in the project folder containing:
+   `<?php echo password_hash('YourNewPassword', PASSWORD_DEFAULT);`
+2. Open `http://localhost/MiniPeringgitprototype/hash.php` and copy the result.
+3. In phpMyAdmin run: `UPDATE admin SET PasswordHash = 'paste-here' WHERE Username = 'admin';`
+4. Delete `hash.php`.
+
+## Pages
+| Page | What it does |
 |---|---|
-| `admin/login.php`, `logout.php` | Admin login (bcrypt, CSRF token, session ID reset, 15-min timeout from `security.php`) |
-| `admin/index.php` + `assets/dashboard.js` | Dashboard: 5 KPI cards, Chart.js trend (bars + orders line), category doughnut, top-products bars, order-status pie, low-stock table |
-| `admin/api_analytics.php` | JSON feed. Params: `period=daily|weekly|monthly`, `from`, `to` |
-| `admin/products.php` | Product list with search, category filter, hide/show, delete |
-| `admin/product_form.php` | Create/edit product, cost + markup → selling price (recalculated on the server), stock and low-stock alert |
-| `admin/reports.php` | Daily/Weekly/Monthly summary + transaction list. On-screen, **Print**, **PDF** (jsPDF) and **CSV** export |
-| `sql/03_verify_queries.sql` | Hand-written SQL that should match every chart (for 18 Dec) |
+| Dashboard | Summary cards, sales charts and low-stock list |
+| Products & prices | Add, edit, search, hide or delete products |
+| Registered members | Read-only list of members |
+| Email test | Shows email settings and sends a test email |
+| Transaction reports | Daily, weekly or monthly sales, with Print, PDF and CSV |
 
-## 3. Rules the numbers follow
-- **Revenue** = sum of `customerorder.TotalAmount` where status is not `Cancelled`.
-- **Weekly** buckets start on Monday. **Monthly** buckets are `YYYY-MM`.
-- The date range is inclusive of both the From and To day.
+## Products
+- Selling price is calculated from cost price and markup.
+- There is no image upload. Put the picture in `images/products/` and type its path, for example `images/products/sawi.svg`.
+- A product that has orders cannot be deleted. Mark it unavailable instead.
 
-## 4. Verification checklist (18 Dec)
-1. In `03_verify_queries.sql`, set `@from`/`@to`, run A–E, and compare with the dashboard for the same dates.
-2. Run section F. Every query should return no rows.
-3. Download the PDF and CSV for the same range and check the total matches the summary table.
-4. Try each filter: Daily, Weekly, Monthly, and each order status on the report page.
-5. Add a product, edit its markup, confirm the price changes on the storefront (`index.html`).
-6. Try deleting a product that has orders: you should see the "mark it unavailable instead" message.
+## Report rules
+- Revenue is the total of all orders that are not `Cancelled`.
+- Weeks start on Monday.
+- The date range includes both the From and To days.
 
-## 5. Things I noticed in your existing files
-- `database.sql` (database `pasar_mini_db`, CamelCase tables) and `mini_peringgit_db.sql` (the real dump) disagree, and the dump has no order/payment tables. The new `01_admin_schema.sql` adds them with lowercase names. Pick one SQL file as the source of truth for the final submission.
-- `database.sql` has a `Customer.CreatedAt` column that the dump lacks; the admin code does not depend on it.
-- Storefront checkout currently sends users to `register_user.php` and does not save orders yet. Until it writes to `customerorder`/`orderitem`/`payment`, the charts show demo data only.
-- Product images are stored as a file name/path only (no upload form yet).
+## Check the numbers
+1. Open `sql/03_verify_queries.sql` and set `@from` and `@to` to the dates shown on your dashboard.
+2. Run queries A to E in phpMyAdmin and compare with the dashboard.
+3. Run section F. Each query should return no rows.
+
+## Known limit
+The admin cannot change an order's status yet.

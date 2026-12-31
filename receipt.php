@@ -34,11 +34,17 @@ $emailMsg = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'email') {
     if (!verifyCsrfToken($_POST['csrf'] ?? null)) {
         $emailMsg = ['error', 'Session expired. Please try again.'];
+    } elseif (time() - ($_SESSION['receipt_sent'][$orderId] ?? 0) < 60) {
+        $emailMsg = ['error', 'This receipt was just sent. Please wait a minute before sending it again.'];
     } else {
         $r = sendPaymentEmail($orderId);
-        if ($r['sent'])       $emailMsg = ['ok', 'Receipt emailed to ' . $order['Email'] . '.'];
-        elseif ($r['saved'])  $emailMsg = ['ok', 'Email not sent (SMTP not set up). A test copy was saved in mail_outbox/.'];
-        else                  $emailMsg = ['error', 'Could not send the email right now. Please try again later.'];
+        if ($r['sent']) {
+            $_SESSION['receipt_sent'][$orderId] = time();
+            $emailMsg = ['ok', 'Receipt emailed to ' . $order['Email'] . '. Check your spam folder too.'];
+        } else {
+            $why = (defined('APP_ENV') && APP_ENV === 'local') ? ' Reason: ' . (mailLastError() ?: 'see the PHP error log.') : ' Please try again later.';
+            $emailMsg = ['error', 'The email was not sent.' . $why];
+        }
     }
 }
 
@@ -81,7 +87,7 @@ memberHeader('Receipt ' . receiptNo($orderId), 'history');
   </table></div>
 </div>
 
-<p class="no-print" style="text-align:center">
+<div class="no-print" style="text-align:center">
   <button class="btn" type="button" onclick="window.print()">Print / Save as PDF</button>
   <form method="POST" action="receipt.php?id=<?= (int)$orderId ?>" style="display:inline">
     <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
@@ -89,5 +95,5 @@ memberHeader('Receipt ' . receiptNo($orderId), 'history');
   </form>
   <a class="btn alt" href="history.php">Transactions</a>
   <a class="btn alt" href="index.html">Continue shopping</a>
-</p>
+</div>
 <?php memberFooter();

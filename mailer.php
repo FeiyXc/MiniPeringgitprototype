@@ -18,15 +18,19 @@ function mailClean(string $s): string { return trim(preg_replace('/[\r\n]+/', ' 
 function mailH(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function mailEnc(string $s): string { return '=?UTF-8?B?' . base64_encode($s) . '?='; }
 
+/** Why the last email was not sent (empty string if there was no problem). */
+function mailLastError(): string { return (string)($GLOBALS['mailError'] ?? ''); }
+
 /** Low-level send. $html and $text are the two versions of the same message. */
 function sendMail(string $toEmail, string $toName, string $subject, string $html, string $text): array {
     $result = ['sent' => false, 'saved' => false];
+    $GLOBALS['mailError'] = '';
     try {
         $toEmail = mailClean($toEmail);
         if (!filter_var($toEmail, FILTER_VALIDATE_EMAIL)) return $result;
         $toName   = mailClean($toName);
         $subject  = mailClean($subject);
-        $fromAddr = mailClean((string)mailCfg('MAIL_FROM', 'no-reply@pasarmini.local'));
+        $fromAddr = mailClean((string)mailCfg('MAIL_FROM', '') ?: mailCfg('MAIL_SMTP_USER', '') ?: 'no-reply@pasarmini.local');
         $fromName = mailClean((string)mailCfg('MAIL_FROM_NAME', 'Pasar Mini Peringgit Permai'));
 
         $b  = 'pmpp_' . bin2hex(random_bytes(8));
@@ -52,12 +56,20 @@ function sendMail(string $toEmail, string $toName, string $subject, string $html
         }
 
         $host = (string)mailCfg('MAIL_SMTP_HOST', '');
-        if ($host !== '') {
+        $user = trim((string)mailCfg('MAIL_SMTP_USER', ''));
+        $pass = (string)mailCfg('MAIL_SMTP_PASS', '');
+        if (stripos($host, 'gmail') !== false) {
+            $pass = str_replace(' ', '', $pass);   // Google shows app passwords with spaces
+        }
+        if ($host !== '' && stripos($host, 'gmail') !== false && ($user === '' || $pass === '')) {
+            $GLOBALS['mailError'] = 'Fill in MAIL_SMTP_USER and MAIL_SMTP_PASS in config.php.';
+        } elseif ($host !== '') {
             $raw = implode("\r\n", array_merge($common, ['To: ' . $toHeader, 'Subject: ' . mailEnc($subject), 'Date: ' . date('r')])) . "\r\n\r\n" . $body;
             $result['sent'] = smtpSend($host, (int)mailCfg('MAIL_SMTP_PORT', 587), (string)mailCfg('MAIL_SMTP_SECURE', 'tls'),
-                (string)mailCfg('MAIL_SMTP_USER', ''), (string)mailCfg('MAIL_SMTP_PASS', ''), $fromAddr, $toEmail, $raw);
+                $user, $pass, $fromAddr, $toEmail, $raw);
         } else {
             $result['sent'] = @mail($toHeader, mailEnc($subject), $body, implode("\r\n", $common));
+            if (!$result['sent']) $GLOBALS['mailError'] = 'No mail server is set up (MAIL_SMTP_HOST in config.php).';
         }
     } catch (Throwable $e) {
         error_log('sendMail: ' . $e->getMessage());
@@ -106,6 +118,7 @@ function smtpSend(string $host, int $port, string $secure, string $user, string 
         fclose($fp);
         return true;
     } catch (Throwable $e) {
+        $GLOBALS['mailError'] = $e->getMessage();
         error_log('smtpSend: ' . $e->getMessage());
         if (is_resource($fp)) @fclose($fp);
         return false;

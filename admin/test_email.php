@@ -12,13 +12,6 @@ if (!function_exists('appUrl')) {
     }
 }
 
-if (!function_exists('mailLastError')) {
-    function mailLastError(): string {
-        $err = error_get_last();
-        return $err['message'] ?? '';
-    }
-}
-
 $result = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verifyCsrfToken($_POST['csrf'] ?? null)) {

@@ -139,10 +139,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (!$errors) {
-            // Member 2's email-on-payment hook: rename to match their function.
-            if (function_exists('sendPaymentEmail')) {
-                try { sendPaymentEmail($orderId); } catch (Throwable $e) { error_log('email: ' . $e->getMessage()); }
-            }
             header('Location: receipt.php?id=' . $orderId . '&new=1');   // redirect = no double-submit on refresh
             exit;
         }

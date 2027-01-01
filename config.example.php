@@ -1,19 +1,17 @@
 <?php
-// Copy this file and name the copy config.php, then edit config.php.
-// NEVER upload config.php to GitHub (it will hold your email password).
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');                      // XAMPP default: empty
-define('DB_NAME', 'mini_peringgit_db');
-define('APP_ENV', 'local');                 // 'production' on live hosting
+// Live InfinityFree config.php — keep your existing DB_* lines untouched!
+define('DB_HOST', 'sql300.infinityfree.com');
+define('DB_USER', 'if0_43743469');
+define('DB_PASS', 'Peringgit1234');
+define('DB_NAME', 'if0_43743469_ppmp');
+define('APP_ENV', 'production');
+define('APP_URL', 'https://miniperinggit.42web.io');
 
-date_default_timezone_set('Asia/Kuala_Lumpur');
-
-// Email (Gmail). Fill in USER and PASS to send real email.
-// MAIL_SMTP_PASS is a Google "App password", NOT your normal Gmail password.
-define('MAIL_SMTP_HOST', 'smtp.gmail.com');
-define('MAIL_SMTP_PORT', 587);
-define('MAIL_SMTP_SECURE', 'tls');
-define('MAIL_SMTP_USER', '');               // e.g. 'yourshop@gmail.com'
-define('MAIL_SMTP_PASS', '');
+// ---- Email notifications (mailer.php) ----
+define('MAIL_FROM', 'pasarminiperinggit@gmail.com');        // Match MAIL_SMTP_USER
 define('MAIL_FROM_NAME', 'Pasar Mini Peringgit Permai');
+define('MAIL_SMTP_HOST', 'smtp.gmail.com');         // Do not leave blank on InfinityFree
+define('MAIL_SMTP_PORT', 587);                      // Only open SMTP port on free tier
+define('MAIL_SMTP_SECURE', 'tls');                  // STARTTLS (port 465 / 'ssl' is blocked)
+define('MAIL_SMTP_USER', 'pasarminiperinggit@gmail.com');
+define('MAIL_SMTP_PASS', 'jjlh ybhk inql lagm');
